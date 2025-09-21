@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hechos Relevantes v9 PRO</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tabs.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="app-title">
+    <h1>Hechos Relevantes</h1>
+    <div class="subtitle">v9 — DDIC</div>
+  </div>
+  <div class="logo-box">
+    <img src="LogoDDIC.png" alt="Logo" onerror="this.style.display='none'"/>
+  </div>
+  <div class="admin-box">
+    <button class="btn" id="adminBtn">Admin</button>
+    <span id="adminStatus" class="badge red">Admin inactivo</span>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-target="tab-generales">Datos generales</button>
+    <button class="tab" data-target="tab-civiles">Civiles</button>
+    <button class="tab" data-target="tab-fuerzas">Personal Fuerza</button>
+    <button class="tab" data-target="tab-objetos">Objetos</button>
+    <button class="tab" data-target="tab-catalogos">Catálogos</button>
+    <button class="tab" data-target="tab-guardados">Hechos guardados</button>
+  </div>
+
+  <section class="tab-content active" id="tab-generales">
+    <div class="card">
+      <h2>Encabezado</h2>
+      <div class="grid-4">
+        <div>
+          <label class="lbl">Fecha</label>
+          <input type="date" id="g_fecha_dia">
+        </div>
+        <div>
+          <label class="lbl">Tipo</label>
+          <select id="g_tipoExp">
+            <option value="PU">PU</option>
+            <option value="IPP">IPP</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Número</label>
+          <input id="g_numExp" placeholder="ej. 270840">
+        </div>
+        <div>
+          <label class="lbl">Carátula</label>
+          <input id="g_car" placeholder="Robo / Homicidio / etc.">
+        </div>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label class="lbl">Partido</label>
+          <select id="g_partido"></select>
+        </div>
+        <div>
+          <label class="lbl">Localidad</label>
+          <select id="g_localidad"></select>
+        </div>
+        <div>
+          <label class="lbl">Dependencia</label>
+          <select id="g_dep"></select>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label class="lbl">Subtítulo</label>
+          <input id="g_sub" placeholder="Entradera / Allanamiento / etc.">
+        </div>
+        <div>
+          <label class="lbl">Esclarecido</label>
+          <select id="g_ok">
+            <option value="no">No</option>
+            <option value="si">Sí</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">UFI / Intervención</label>
+          <input id="g_ufi" placeholder="UFI N° .. / Fiscalía ...">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Título generado</h2>
+      <div class="title-preview">
+        <div id="tituloCompuesto" class="title"></div>
+        <div id="subCompuesto" class="subtitle badge"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row sb">
+        <h2>Cuerpo del hecho</h2>
+        <div class="muted">Etiquetas: #victima:0 #imputado:0 #secuestro #sustraccion #hallazgo #otro #pf:0</div>
+      </div>
+      <textarea id="cuerpo" class="body-textarea" placeholder="Escribí el cuerpo del hecho aquí..."></textarea>
+      <div class="row actions">
+        <button class="btn" id="generar">Previsualizar</button>
+        <button class="btn primary" id="copiarWA">Copiar para WhatsApp</button>
+        <button class="btn" id="descargarWord">Generar Word</button>
+      </div>
+      <pre id="previewHtml" class="preview"></pre>
+    </div>
+  </section>
+
+  <!-- Catálogos -->
+  <section class="tab-content" id="tab-catalogos">
+    <div class="card">
+      <h2>Catálogos</h2>
+      <div class="grid-2">
+        <div>
+          <label class="lbl">Partido</label>
+          <textarea id="cat_partidos" rows="10"></textarea>
+        </div>
+        <div>
+          <label class="lbl">Dependencias</label>
+          <textarea id="cat_dependencias" rows="10"></textarea>
+        </div>
+      </div>
+      <div class="row actions">
+        <button class="btn primary admin-only" id="cat_guardar">Guardar catálogo</button>
+        <button class="btn admin-only" id="cat_reset">Restaurar ejemplo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hechos guardados -->
+  <section class="tab-content" id="tab-guardados">
+    <div class="card">
+      <h2>Hechos guardados</h2>
+      <div id="casesList" class="table-wrap">Sin hechos guardados.</div>
+      <div class="row actions wrap">
+        <button class="btn primary" id="saveCase">Guardar nuevo</button>
+        <button class="btn admin-only" id="deleteCase">Borrar seleccionado</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script defer src="tabs.js"></script>
+<script defer src="formatter.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

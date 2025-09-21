@@ -1,0 +1,1 @@
+window.HRFMT={buildAll:(d)=>({waLong:'',html:'',forDocx:{}})};
